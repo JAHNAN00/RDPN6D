@@ -340,9 +340,8 @@ class ResNetBackboneNet(nn.Module):
                 return x_high_feature
 
 
-x = torch.zeros([8,8,256,256])
-block_type, layers, channels, name = resnet_spec[34]
-model = MyResNetBackboneNet(block_type, layers, 3, freeze=False, rot_concat=False)
-
-
-model(x)
+if __name__ == "__main__":
+    x = torch.zeros([8, 8, 256, 256])
+    block_type, layers, channels, name = resnet_spec[34]
+    model = MyResNetBackboneNet(block_type, layers, 3, freeze=False, rot_concat=False)
+    model(x)
