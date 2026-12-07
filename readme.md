@@ -19,6 +19,8 @@ This repository is the official PyTorch implementation of the work:
 
 
 ## Requirements
+For the tested Python 3.10 / PyTorch 2.2.1 environment, server setup scripts, and end-to-end checks, see [Deployment and verification](LOCAL_SETUP.md).
+
 * python==3.9.12, CUDA=12.2, requirements.txt
 
 * Install `detectron2` from [source](https://github.com/facebookresearch/detectron2)

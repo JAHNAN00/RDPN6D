@@ -1,0 +1,29 @@
+{
+  "mod_name": "lm_dataset_d2",
+  "dataset_root": "datasets/BOP_DATASETS/lm",
+  "models_root": "datasets/BOP_DATASETS/lm/models",
+  "objs": [
+    "ape"
+  ],
+  "image_prefixes": [
+    "datasets/BOP_DATASETS/lm/test/000001"
+  ],
+  "xyz_prefixes": [
+    "datasets/BOP_DATASETS/lm/test/xyz_crop/000001"
+  ],
+  "scale_to_meter": 0.001,
+  "with_masks": true,
+  "with_depth": true,
+  "height": 480,
+  "width": 640,
+  "cache_dir": ".cache/local_smoke",
+  "use_cache": false,
+  "num_to_load": -1,
+  "filter_scene": true,
+  "ref_key": "lm_full",
+  "name": "lm_local_ape_train",
+  "ann_files": [
+    "configs/local/ape_train.lst"
+  ],
+  "filter_invalid": true
+}

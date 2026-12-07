@@ -1,4 +1,6 @@
 pretrained_models
+/.venv/
+/.deps/
 .DS_Store
 # output dir
 /data
@@ -15,6 +17,7 @@ inference_test_output
 *.jpg
 *.png
 *.txt
+!requirements-local.txt
 
 # compilation and distribution
 __pycache__
