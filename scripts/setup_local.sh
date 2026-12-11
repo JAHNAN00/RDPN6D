@@ -35,7 +35,7 @@ export MAX_JOBS=${MAX_JOBS:-2}
 # Set TORCH_CUDA_ARCH_LIST for cross-compilation; otherwise PyTorch detects GPUs.
 command -v "$CC" >/dev/null
 command -v "$CXX" >/dev/null
-"$PYTHON" -c 'import sys; assert sys.version_info[:2] == (3, 10), "Use Python 3.10 for requirements-local.txt"'
+"$PYTHON" -c 'import sys; assert sys.version_info[:2] == (3, 10), "Use Python 3.10 for requirements.txt"'
 if [[ ! -x .venv/bin/pip ]]; then
     "$PYTHON" -m venv .venv
 fi
@@ -43,8 +43,8 @@ export PATH="$PWD/.venv/bin:$PATH"
 python -c 'import sys; assert sys.version_info[:2] == (3, 10), "Existing .venv must use Python 3.10"'
 python -m pip install --upgrade pip==24.0 'setuptools<70' wheel typing_extensions==4.10.0 numpy==1.23.5 pillow==9.5.0
 # pip <24.1 accepts the upstream pytorch-lightning 1.6.0 dependency metadata.
-python -m pip install torch==2.2.1 torchvision==0.17.1 --index-url https://download.pytorch.org/whl/cu118 --extra-index-url https://pypi.org/simple
-python -m pip install -r requirements-local.txt
+python -m pip install torch==2.2.1+cu118 torchvision==0.17.1+cu118 --index-url https://download.pytorch.org/whl/cu118 --extra-index-url https://pypi.org/simple
+python -m pip install -r requirements.txt
 if [[ ! -e datasets && ! -L datasets ]]; then
     ln -s "$DATASET_ROOT" datasets
 fi

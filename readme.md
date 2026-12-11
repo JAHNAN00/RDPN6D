@@ -18,86 +18,9 @@ This repository is the official PyTorch implementation of the work:
 </div>
 
 
-## Requirements
-For the tested Python 3.10 / PyTorch 2.2.1 environment, server setup scripts, and end-to-end checks, see [Deployment and verification](LOCAL_SETUP.md).
+## Environment setup
 
-* python==3.9.12, CUDA=12.2, requirements.txt
-
-* Install `detectron2` from [source](https://github.com/facebookresearch/detectron2)
-* `sh scripts/install_deps.sh`
-* Compile the cpp extension for `farthest points sampling (fps)`:
-    ```
-    sh core/csrc/compile.sh
-    ```
-
-## Datasets
-Download the 6D pose datasets (LM, LM-O, YCB-V) from the
-[BOP website](https://bop.felk.cvut.cz/datasets/) and MP6D from [MP6D](https://github.com/yhan9848/MP6D)
-
-Please also download the metadata from [[Metadata](https://huggingface.co/NTU-AI2Lab/RDPN/tree/main/metadata)].
-
-The structure of `datasets` folder should look like below:
-```
-# recommend using soft links (ln -sf)
-datasets/
-├── lm_imgn
-├── VOCdevkit
-├── BOP_DATASETS
-    ├──lm
-        ├──lm
-        ├──train
-        ├──train_pbr
-            ├──xyz_crop
-            ├──......
-        ├──test
-            ├──xyz_crop
-            ├──......
-        ├──image_set
-        ├──models
-        ├──models_eval
-        ├──test_targets_bop19.json
-    ├──lmo
-        ├──train_pbr
-            ├──xyz_crop
-            ├──......
-        ├──test
-            ├──test_bboxes
-            ├──......
-        ├──image_set
-        ├──models
-        ├──models_eval
-        ├──lmo
-        ├──test_targets_all.json
-        ├──test_targets_bop19.json
-        
-    ├──ycbv
-        ├──train_real
-            ├──xyz_crop
-            ├──......
-        ├──train_pbr
-            ├──xyz_crop
-            ├──......
-        ├──test
-            ├──test_bboxes
-            ├──......
-        ├──image_set
-        ├──models
-        ├──models_eval
-        ├──models_fine
-        ├──ycbv
-        ├──test_targets_bop19.json
-        ├──test_targets_keyframe.json
-    ├──mp6d
-        ├──data
-        ├──data_syn_1
-        ├──data_syn_2
-        ├──image_set
-        ├──models_cad
-        ├──models_eval
-        ├──xyz_crop
-        ├──mp6d_keyframe.json
-
-```
+Use the [environment-setup skill](.agents/skills/environment-setup/SKILL.md) for Linux GPU installation, server deployment, and end-to-end verification. It includes [dataset preparation](.agents/skills/environment-setup/references/datasets.md) and [troubleshooting](.agents/skills/environment-setup/references/troubleshooting.md).
 
 
 ## Training RDPN

@@ -17,11 +17,22 @@ inference_test_output
 *.jpg
 *.png
 *.txt
-!requirements-local.txt
+!requirements.txt
+
+# Regenerable caches and temporary files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tmp
+*.part
+*.bak
+*.orig
+*.rej
 
 # compilation and distribution
 __pycache__
 _ext
+/core/csrc/fps/_ext.c
 *.pyc
 *.so
 detectron2.egg-info/
