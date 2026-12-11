@@ -3,8 +3,8 @@ This repository is the official PyTorch implementation of the work:
 
 ***RDPN6D: Residual-based Dense Point-wise Network for 6Dof Object Pose Estimation Based on RGB-D Images, CVPR Workshiop DLGC, 2024***
 
-[[Paper](https://openaccess.thecvf.com/content/CVPR2024W/DLGC/papers/Hong_RDPN6D_Residual-based_Dense_Point-wise_Network_for_6Dof_Object_Pose_Estimation_CVPRW_2024_paper.pdf)]
-[[Supp](https://openaccess.thecvf.com/content/CVPR2024W/DLGC/supplemental/Hong_RDPN6D_Residual-based_Dense_CVPRW_2024_supplemental.pdf)]
+[[Paper](references/RDPN6D-CVPRW-2024.pdf)]
+[[Supp](references/RDPN6D-CVPRW-2024-supplemental.pdf)]
 
 
 ## News
@@ -35,11 +35,6 @@ Example:
 
 ## Evaluation
 `./core/gdrn_modeling/test_gdrn.sh <config_path> <gpu_ids> <ckpt_path> (other args)`
-
-Example:
-```
-./core/gdrn_modeling/test_gdrn.sh configs/gdrn/lmo/a6_cPnP_AugAAETrunc_BG0.5_lmo_real_pbr0.1_40e.py 0 output/gdrn/lmo/a6_cPnP_AugAAETrunc_BG0.5_lmo_real_pbr0.1_40e/gdrn_lmo_real_pbr.pth
-```
 
 Our trained RDPN models can be found here: [[Hugging Face](https://huggingface.co/NTU-AI2Lab/RDPN)]
 

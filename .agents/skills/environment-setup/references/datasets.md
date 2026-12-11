@@ -86,4 +86,4 @@ datasets/                        # 可链接到 /srv/datasets/rdpn_datasets
         └── mp6d_keyframe.json
 ```
 
-YCB-V、MP6D 等按各自训练配置准备；环境验收使用 LM ape。官方 ape 权重由 `scripts/check_local.sh` 从 `https://huggingface.co/NTU-AI2Lab/RDPN/resolve/main/checkpoints/lmso/ape.pth` 下载并校验，服务器也可预置同 SHA256 文件。
+YCB-V、MP6D 等按各自训练配置准备；环境验收使用 LM ape。官方 ape 权重由 `scripts/check_local.sh` 从 `https://huggingface.co/NTU-AI2Lab/RDPN/resolve/68d869c0f3c725a4c5210261418be3f691053dc7/checkpoints/lmso/ape.pth` 下载并校验，服务器也可预置同 SHA256 文件。

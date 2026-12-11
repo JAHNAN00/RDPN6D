@@ -250,24 +250,30 @@ class MP6D_Dataset:
                             image_root,
                             f"{data_src}/mask_visib/{im_id:06d}_{(int(metadata['cls_indexes'][anno_i])):06d}_mask.png",
                         ) # same as mask visib
-                    assert osp.exists(mask_visib_file), mask_visib_file
-                    mask = mmcv.imread(mask_visib_file, "unchanged")
-                    mask = mask[:, : , 0]
+                    if osp.exists(mask_visib_file):
+                        mask = mmcv.imread(mask_visib_file, "unchanged")
+                        if mask.ndim == 3:
+                            mask = mask[:, :, 0]
+                        mask_full = mmcv.imread(mask_full_file, "unchanged")
+                        if mask_full.ndim == 3:
+                            mask_full = mask_full[:, :, 0]
+                    else:
+                        # Original MP6D archives provide a class-label image;
+                        # derive the same visible mask as tools/mp6d/gen_mask.py.
+                        label_file = rgb_path.replace("-color.png", "-label.png")
+                        assert osp.exists(label_file), label_file
+                        labels = mmcv.imread(label_file, "unchanged")
+                        if labels.ndim == 3:
+                            labels = labels[:, :, 0]
+                        mask = (labels == obj_id).astype(np.uint8) * 255
+                        mask_full = mask
                     area = mask.sum()
                     if area < 30 and self.filter_invalid:
                         num_instances_without_valid_segmentation += 1
                         continue
                     mask_rle = binary_mask_to_rle(mask)
-
-                   
-                    assert osp.exists(mask_full_file), mask_full_file
-
-                    # load mask full
-                    mask_full = mmcv.imread(mask_full_file, "unchanged")
-                    mask_full = mask_full[:, :, 0]
-                    mask_full = mask_full.astype("bool")
                     mask_full_rle = binary_mask_to_rle(
-                        mask_full, compressed=True)
+                        mask_full.astype("bool"), compressed=True)
 
                 proj = (self.cam @ trans.T).T  # NOTE: use self.cam here
                 proj = proj[:2] / proj[2]
@@ -280,9 +286,10 @@ class MP6D_Dataset:
                     "quat": quat,
                     "trans": trans,
                     "centroid_2d": proj,  # absolute (cx, cy)
-                    "segmentation": mask_rle,
-                    "mask_full": mask_full_rle,
                 }
+                if self.with_masks:
+                    inst["segmentation"] = mask_rle
+                    inst["mask_full"] = mask_full_rle
 
                 if self.with_xyz:
                     if data_src == "data":

@@ -28,10 +28,17 @@ def main():
             assert np.isfinite(pose["R"]).all() and np.isfinite(pose["t"]).all()
             np.testing.assert_allclose(pose["R"] @ pose["R"].T, np.eye(3), atol=1e-4)
         results["inference"][name] = {"status": "PASS", "frames": len(poses), "predictions": str(paths[0])}
+        if name == "official_checkpoint":
+            recall_path, = directory.rglob("*_recalls.pkl")
+            with recall_path.open("rb") as handle:
+                recall = pickle.load(handle)["ape"]["ad_10"]
+            assert len(recall) == 4 and all(recall), "Official ape accuracy regression; check mask attention and preprocessing"
+            results["inference"][name]["adds_0_1d_recall_percent"] = float(np.mean(recall) * 100)
     checkpoint_path = root / "train/model_final.pth"
     checkpoint = torch.load(checkpoint_path, map_location="cpu")
     assert checkpoint["iteration"] == 7, checkpoint["iteration"]
     assert checkpoint["optimizer"]["state"], "Optimizer state is empty"
+    assert checkpoint["scheduler"], "Scheduler state is empty"
     for key, value in checkpoint["model"].items():
         assert torch.isfinite(value).all(), key
     metrics = [json.loads(line) for line in (root / "train/metrics.json").read_text().splitlines()]
@@ -45,7 +52,7 @@ def main():
         "status": "PASS", "batch_size": 2, "steps": 8,
         "last_total_loss": last_loss,
         "checkpoint": str(checkpoint_path), "checkpoint_finite": True,
-        "optimizer_state_saved": True,
+        "optimizer_state_saved": True, "scheduler_state_saved": True,
     }
     # Reloaded inference must reproduce the predictions made immediately after training.
     paths = [next((root / name).rglob("*_preds.pkl")) for name in ["train", "reload_inference"]]

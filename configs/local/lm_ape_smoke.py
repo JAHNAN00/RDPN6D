@@ -25,7 +25,7 @@ DATA_CFG = dict(
 )
 MODEL = dict(
     LOAD_DETS_TEST=False,
-    CDPN=dict(BACKBONE=dict(PRETRAINED="")),
+    CDPN=dict(BACKBONE=dict(PRETRAINED=""), PNP_NET=dict(MASK_ATTENTION="mul")),
 )
 TEST = dict(TEST_BBOX_TYPE="gt", AMP_TEST=False)
 VAL = dict(USE_BOP=False)

@@ -644,8 +644,11 @@ class GDRN_EvaluatorCustom(DatasetEvaluator):
                     float(ad_error < 0.05 * self.diameters[cur_label]))
                 recalls[obj_name]["ad_10"].append(
                     float(ad_error < 0.1 * self.diameters[cur_label]))
+                # Symmetric objects already use ADI for ad_error. Keep this metric
+                # local to the current object instead of reusing a previous value.
+                current_adi_error = ad_error if obj_name in cfg.DATASETS.SYM_OBJS else adi_error
                 recalls[obj_name]["adi_10"].append(
-                    float(adi_error < 0.1 * self.diameters[cur_label]))
+                    float(current_adi_error < 0.1 * self.diameters[cur_label]))
                 # deg, cm
                 recalls[obj_name]["rete_2"].append(
                     float(r_error < 2 and t_error < 0.02))

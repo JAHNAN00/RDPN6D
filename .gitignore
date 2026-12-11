@@ -1,6 +1,7 @@
 pretrained_models
 /.venv/
 /.deps/
+/.temp/
 .DS_Store
 # output dir
 /data

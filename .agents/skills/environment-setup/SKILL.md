@@ -9,7 +9,7 @@ compatibility: 适用于本 RDPN6D 仓库；需要 Linux x86_64、NVIDIA GPU 与
 ## 工作约定
 
 - 先确定仓库绝对路径并进入根目录；下文 shell 命令均在仓库根目录执行。skill 位于 `.agents/skills/environment-setup/`。
-- 先读取本 skill，再按需读取 [数据准备](references/datasets.md)、[故障处理](references/troubleshooting.md) 和 [验证记录](references/validation.md)。安装使用仓库内已有脚本，运行前阅读相应脚本。
+- 先读取本 skill，再按需读取 [数据准备](references/datasets.md) 和 [故障处理](references/troubleshooting.md)。安装使用仓库内已有脚本，运行前阅读相应脚本。
 - 收集服务器的 Python、数据目录、CUDA Toolkit、编译器和目标 GPU 信息，使用实际路径替换示例值。保留已有数据、模型和训练产物；重建时优先使用独立的仓库副本。
 - 安装、验证日志保存到 `output/`。记录本次命令、退出码和结果；每次验证使用本次生成的报告。
 
@@ -91,7 +91,7 @@ e3a443bcfba385aa6999d54eca38fd0e03efa7b25356c7237d974a2878acb700
 1. `pip check` 通过；关键运行模块导入成功。
 2. CUDA 卷积前向 / 反向、Detectron2 CUDA rotated NMS、C++ FPS 成功。
 3. 16 组真实 RGB、深度和 XYZ 元数据完整。
-4. 官方权重对 4 帧 LM ape 图像推理成功。
+4. 官方权重对 4 帧 LM ape 图像推理成功，ADD(-S) 0.1d 召回率为 100%。
 5. 原始入口使用 16 帧、batch=2、FP32 完成 8 次参数更新，保存模型、优化器及调度器。
 6. 重载训练检查点完成 4 帧推理，预测与训练后直接推理一致。
 

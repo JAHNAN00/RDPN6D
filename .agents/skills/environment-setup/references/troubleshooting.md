@@ -13,6 +13,7 @@
 - `Python.h` 缺失：安装对应解释器的开发头文件。
 - Lightning 1.6.0 依赖元数据错误：检查安装环境的 pip 为 24.0，按 setup 脚本先固定 pip 再安装依赖。
 - NumPy、MMCV、torchvision 等出现 API 或二进制错误：核对 `requirements.txt` 和 cu118 版本；优先在全新虚拟环境安装锁定版本。
+- 官方预训练权重可以加载但精度偏低：核对权重对应的 `NUM_REGIONS`、`MASK_ATTENTION`、单对象划分和检测框文件；实验设置与指标定义以根目录 `references/` 中的官方论文及补充材料为准。
 - Detectron2 提示未编译 CUDA：核对 `CUDA_HOME`、GCC/G++ 和 `FORCE_CUDA=1`，在全新 `.deps/detectron2` 工作目录按固定提交重编译。
 - Detectron2 编译器版本冲突：选择 Toolkit 支持的 GCC/G++，设置 `CC`、`CXX`。内存不足时设置 `MAX_JOBS=1`。
 - FPS 导入失败：阅读 `core/csrc/fps/setup.py` 后在激活的 `.venv` 中执行 `bash core/csrc/compile.sh`。上游 FPS 构建使用 PATH 中的 `gcc`；即使设置 `CC`，也要保留可用的 `gcc` 命令。

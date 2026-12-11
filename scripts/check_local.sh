@@ -13,7 +13,7 @@ CKPT=pretrained_models/rdpn_lm_ape.pth
 mkdir -p output/local_smoke output/setup pretrained_models
 if [[ ! -s "$CKPT" ]]; then
     curl -fL --retry 3 \
-        'https://huggingface.co/NTU-AI2Lab/RDPN/resolve/main/checkpoints/lmso/ape.pth?download=true' \
+        'https://huggingface.co/NTU-AI2Lab/RDPN/resolve/68d869c0f3c725a4c5210261418be3f691053dc7/checkpoints/lmso/ape.pth?download=true' \
         -o "$CKPT.part"
     mv "$CKPT.part" "$CKPT"
 fi
